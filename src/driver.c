@@ -137,6 +137,10 @@ unsigned int v4l2r_profile_rt_format(VAProfile profile)
 static const struct v4l2r_format_info format_infos[] = {
 	{ V4L2_PIX_FMT_NV12, DRM_FORMAT_NV12, DRM_FORMAT_MOD_LINEAR,
 	  VA_FOURCC_NV12, VA_RT_FORMAT_YUV420, 8, true },
+#if defined(V4L2_PIX_FMT_MM21) && defined(DRM_FORMAT_MOD_MTK_16L_32S_TILE)
+	{ V4L2_PIX_FMT_MM21, DRM_FORMAT_NV12, DRM_FORMAT_MOD_MTK_16L_32S_TILE,
+	  0, VA_RT_FORMAT_YUV420, 8, false },
+#endif
 #if defined(V4L2_PIX_FMT_NV12_32L32)
 	{ V4L2_PIX_FMT_NV12_32L32, DRM_FORMAT_NV12, DRM_FORMAT_MOD_ALLWINNER_TILED,
 	  0, VA_RT_FORMAT_YUV420, 8, false },

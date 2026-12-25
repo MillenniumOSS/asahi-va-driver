@@ -440,6 +440,13 @@ static int surface_allocate(struct v4l2r_driver *drv,
 				continue;
 			else
 				goto done;
+#if defined(V4L2_PIX_FMT_MM21)
+			/* MediaTek decoders only offer tiled 8-bit output */
+			if (pixfmt == V4L2_PIX_FMT_NV12 &&
+			    !surface_alloc(dec, surface, NULL,
+					   V4L2_PIX_FMT_MM21))
+				goto done;
+#endif
 		}
 
 		return 1;
